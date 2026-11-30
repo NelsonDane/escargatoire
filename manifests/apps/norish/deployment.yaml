@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   name: norish
   namespace: apps
-  labels:
-    app: norish
+  annotations:
+    ignore-check.kube-linter.io/no-rolling-update-strategy: "Using Recreate strategy to avoid issues with ReadWriteOnce volumes"
 spec:
   replicas: 1
   strategy:
