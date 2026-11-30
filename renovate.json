@@ -16,6 +16,11 @@
   "packageRules": [
     {
       "matchDatasources": ["docker"],
+      "matchPackageNames": ["renovate/renovate"],
+      "schedule": ["before 6am on monday"]
+    },
+    {
+      "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/siderolabs/installer"],
       "separateMajorMinor": true,
       "separateMinorPatch": true
