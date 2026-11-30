@@ -8,5 +8,5 @@ spec:
   url: oci://ghcr.io/codewithcj/charts/sparkyfitness
   ref:
     # renovate: datasource=docker depName=ghcr.io/codewithcj/charts/sparkyfitness
-    tag: 1.12.1
-    digest: sha256:c8a995e0cda96eff5f188dc41ba1f8e8bad49e5f3d7bef2fdc33ff987ac2b671
+    tag: 1.13.0
+    digest: sha256:b01fe8ee76c399303da9cb35f9f7a73edd223f3ae769eca1dd387b06b44c6e1a
