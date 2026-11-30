@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: norish-svc
+  namespace: apps
+spec:
+  selector:
+    app: norish
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000

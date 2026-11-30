@@ -1,0 +1,150 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: norish
+  namespace: apps
+  labels:
+    app: norish
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: norish
+  template:
+    metadata:
+      labels:
+        app: norish
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      restartPolicy: Always
+      containers:
+        - name: norish
+          image: norishapp/norish:v0.26.1-beta@sha256:fa026262378cf6b0cb855acc4a84ec0e3ca9e8e46531acfaeb49919d0ee7ca3c
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: AUTH_URL
+              value: "https://norish.cluster.nelsondane.com"
+            - name: OBSCURA_ENDPOINT
+              value: "ws://localhost:9222"
+            - name: VALKEY_URL
+              value: "valkey://localhost:6379"
+            - name: UPLOADS_DIR
+              value: "/app/uploads"
+          envFrom:
+            - secretRef:
+                name: norish-secret
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+            - name: norish-tmp
+              mountPath: /tmp
+          ports:
+            - containerPort: 3000
+          startupProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+        - name: obscura
+          image: norishapp/obscura:0.2.5-norish.1@sha256:7bd78a6dbb8329a172f8c4d38cd7a875139b5a7756118579c376c978f612a0a9
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: norish-secret
+          ports:
+            - containerPort: 9222
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: obscura-tmp
+              mountPath: /tmp
+          readinessProbe:
+            tcpSocket:
+              port: 9222
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 9222
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+        - name: valkey
+          image: valkey/valkey:9-alpine@sha256:bf09d58e96d6b4524a15396b65b242bbe18beebbcc15a04d8ee75ddac62fae0b
+          command: ["valkey-server"]
+          args: ["--save", "", "--appendonly", "no"]
+          ports:
+            - containerPort: 6379
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: valkey-data
+              mountPath: /data
+          livenessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 5
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: norish-uploads
+        - name: valkey-data
+          emptyDir: {}
+        - name: obscura-tmp
+          emptyDir: {}
+        - name: norish-tmp
+          emptyDir: {}
