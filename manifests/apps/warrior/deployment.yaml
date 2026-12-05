@@ -24,7 +24,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: archive
-          image: atdr.meo.ws/archiveteam/warrior-dockerfile@sha256:2bd03ec2fceafbbc13a8451ecf6f470e92f5a2a797aea4947f5f05ccf0480773
+          image: atdr.meo.ws/archiveteam/warrior-dockerfile@sha256:bf745f5437ba5b05140dc59517f9f6b43fcf6f46059a6c8753837b2cac6f1ceb
           env:
             - name: DOWNLOADER
               value: "GamerSnail"
