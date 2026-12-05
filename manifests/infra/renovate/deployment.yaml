@@ -25,7 +25,7 @@ spec:
           restartPolicy: OnFailure
           initContainers:
             - name: token-generator
-              image: nelsondane/renovate-token-injector:latest@sha256:749e3eeebd2fe725b0affedac60f4b59872eabf47ea600cf9c896861a3421f13
+              image: nelsondane/renovate-token-injector:latest@sha256:b445ee30502dd7bb2deb5573b579dc21b64c43a5dae925704e4c2590618f7664
               envFrom:
                 - secretRef:
                     name: renovate-env
