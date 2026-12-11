@@ -24,7 +24,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: frp
-          image: ghcr.io/fatedier/frpc:v0.72.0@sha256:c447f0c3572a02bd3da5677f249db3b62cb02d7367d1d5bb420678ce092d65c8
+          image: ghcr.io/fatedier/frpc:v0.72.1@sha256:3029c5c8e8bed962eecedcda1d31b42b2be09c056ca33178c2b0c91155d2b3b6
           args: ["-c", "/etc/frpc.toml"]
           ports:
             - name: api
