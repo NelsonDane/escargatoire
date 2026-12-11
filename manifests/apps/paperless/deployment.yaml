@@ -137,7 +137,7 @@ spec:
               port: 9998
             initialDelaySeconds: 20
         - name: gotenberg
-          image: gotenberg/gotenberg:8.40@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+          image: gotenberg/gotenberg:9.13@sha256:5365650fad7b5e49bdff05b4a07486c64131c889008b0799a578c05132cded1f
           args:
             - "gotenberg"
             - "--chromium-disable-javascript=true"
