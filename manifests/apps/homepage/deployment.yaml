@@ -30,7 +30,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: homepage
-          image: ghcr.io/gethomepage/homepage:latest@sha256:f1c9e802a0b9de6f64ef8d3e3d3aac4283f250e0a8ff5ebd170d791811431c99
+          image: ghcr.io/gethomepage/homepage:latest@sha256:0faaf674005720770dfb9ecd96776c34a31d0158e69ec6655e2bfbee58bdad5f
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
