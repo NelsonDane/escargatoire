@@ -24,7 +24,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: actual
-          image: docker.io/actualbudget/actual-server:latest-alpine@sha256:01ac24a51c6f585aba287c1bf1e96fcda46ab16a05952817c637415213251aa3
+          image: docker.io/actualbudget/actual-server:latest-alpine@sha256:a846c0e2696fb80ef7778def4997bdc906a85356148d4a38f62293b16d01b8bd
           ports:
             - containerPort: 5006
           securityContext:
@@ -49,7 +49,7 @@ spec:
                 - node
                 - src/scripts/health-check.js
         - name: sync
-          image: docker.io/seriouslag/actual-auto-sync:latest@sha256:f694b925ba73a094aabfd7e9cd431aec1b93c46207238225cf3ecdba0d02778c
+          image: docker.io/seriouslag/actual-auto-sync:latest@sha256:1fe8e4d007fa946900416f4a3c2bbb2f729700c2a01113c94aac2994bef40278
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -92,7 +92,7 @@ spec:
             - name: sync-data
               mountPath: /data
         - name: backup
-          image: docker.io/rodriguestiago0/actualbudget-backup:latest@sha256:3426f990964fcc241ae7a49cd6c22f4d18988c13d17214f68dcb28afae09f6cc
+          image: docker.io/rodriguestiago0/actualbudget-backup:latest@sha256:a0030982c3ba38a1b2ecbf272dc9d60d20de5a6e60dda9dd658b732db3371b96
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
