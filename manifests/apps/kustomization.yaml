@@ -4,6 +4,7 @@ resources:
   - namespace.yaml
   - ./actual
   - ./auto-rsa
+  - ./couchdb
   - ./dawarich
   - ./homepage
   - ./mealie

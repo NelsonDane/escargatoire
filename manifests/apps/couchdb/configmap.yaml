@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: couchdb-config
+  namespace: apps
+data:
+  10-livesync.ini: |
+    [couchdb]
+    single_node = true
+
+    [cors]
+    enable_cors = true
+    credentials = true
+    origins = app://obsidian.md,capacitor://localhost,http://localhost
