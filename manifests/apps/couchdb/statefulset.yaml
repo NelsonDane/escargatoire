@@ -25,7 +25,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: couchdb
-          image: docker.io/library/couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+          image: docker.io/library/couchdb:3.5@sha256:5f8a06dd9abc87a90bebd86aee882d402314d68ebc3149b916f82677d63ade8e
           ports:
             - containerPort: 5984
           envFrom:
