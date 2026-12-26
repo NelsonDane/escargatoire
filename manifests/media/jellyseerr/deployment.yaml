@@ -27,7 +27,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: jellyseerr
-          image: seerr/seerr:develop@sha256:0a90e827c20997aedbce597d78cc5bb3b0852e9de61d73ea2cc41c70d4ae3fca
+          image: seerr/seerr:develop@sha256:dc5f92d748e8d28ff64bcd8bcfe516a2a1b2f66637343b683f1021ab708a3ed1
           ports:
             - containerPort: 5055
           securityContext:
