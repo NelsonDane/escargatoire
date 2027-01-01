@@ -25,7 +25,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: speedtest-tracker
-          image: lscr.io/linuxserver/speedtest-tracker:latest@sha256:14d56d7c4ff0af18f0a09be8494352ba40d23196e78c5f812cee69afaa1edc45
+          image: lscr.io/linuxserver/speedtest-tracker:latest@sha256:d28fc3e10bd9b888b12f8ca695549c8e1166ff4dec7d4c7b5f036e5481211909
           ports:
             - containerPort: 80
           envFrom:
