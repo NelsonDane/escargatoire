@@ -8,5 +8,5 @@ spec:
   url: oci://ghcr.io/home-operations/charts/tuppr
   ref:
     # renovate: datasource=docker depName=ghcr.io/home-operations/charts/tuppr
-    tag: 0.5.12
-    digest: sha256:3fcc637e75bc3b20ad8cd1ae8b62323a1a6c7eceeaf05e2dabe8592a71c6b626
+    tag: 0.5.18
+    digest: sha256:c91e9e2db3631bb853aad2ec13b48c918b4c71203e7aa9e547510627d0f97b25
