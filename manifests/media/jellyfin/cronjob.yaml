@@ -20,7 +20,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: jellyfin-dupe-cleaner
-              image: keinos/sqlite3:latest@sha256:9064091a943982e2a90f095219d0d6adec03472f9042529563e3e66c9632af66
+              image: keinos/sqlite3:latest@sha256:0138718854c2b65d4134b2f835e9feede6245f72064efbc86a0dc702f7850329
               command:
                 - sh
                 - -c
